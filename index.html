@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VELO Bank" />
+  <title>VELO Bank | تحكّم أسرع بمالك</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/images/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== LOCK SCREEN (PIN: 1974) ==================== -->
+  <div id="lock-screen" class="lock-overlay active">
+    <div class="lock-card">
+      <div class="lock-header">
+        <img src="./assets/images/icon-192.png" alt="VELO App Icon" class="lock-app-icon" />
+        <img src="./assets/images/logo-dark.png" alt="VELO Logo" class="lock-wordmark" />
+        <p class="lock-subtitle">أدخل رمز الدخول للوصول إلى حسابك المصرفي</p>
+      </div>
+
+      <div class="pin-dots" id="pin-dots" aria-label="رمز الدخول">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <p id="pin-error" class="pin-error" role="alert"></p>
+
+      <div class="keypad" dir="ltr">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" id="btn-clear-pin" title="مسح الكل">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" id="btn-del-pin" title="حذف">⌫</button>
+      </div>
+
+      <div class="lock-footer-hint">
+        <span>رمز الدخول الافتراضي للمحاكاة:</span>
+        <strong dir="ltr">1974</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-group">
+          <img src="./assets/images/logo-dark.png" alt="VELO" class="nav-logo" />
+          <span class="badge-pill">الخدمات المصرفية الرقمية</span>
+        </div>
+
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <button class="nav-tab active" data-view="landing">الرئيسية</button>
+          <button class="nav-tab" data-view="dashboard">محفظتي وحساباتي</button>
+          <button class="nav-tab" data-view="my-cards">بطاقاتي <span id="nav-card-count" class="count-badge">1</span></button>
+          <button class="nav-tab" data-view="order-card">طلب بطاقة</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="btn-install-pwa" class="btn btn-outline btn-sm hidden">
+            <span>تثبيت التطبيق</span>
+          </button>
+          <button id="btn-lock-app" class="btn btn-ghost btn-sm" title="قفل الجلسة">
+            <span>قفل</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: BANK LANDING PAGE ==================== -->
+    <main id="view-landing" class="view-section active">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">الجيل الجديد من البنوك الرقمية في المملكة</div>
+            <h1>تحكّم أسرع بمالك.<br /><span class="text-primary">وضوح نقي بلا تعقيد.</span></h1>
+            <p class="hero-desc">
+              أدِر ثروتك، وزّع رصيدك على حسابات فرعية ذكية، واطلب بطاقتك الفورية—من البطاقة الأساسية وحتى البطاقة الحرباء التي تتكيّف مع مشترياتك تلقائياً.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-goto="dashboard">الدخول إلى لوحة الحساب</button>
+              <button class="btn btn-outline btn-lg" data-goto="order-card">اطلب بطاقتك الآن</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <strong dir="ltr">0.0 ثانية</strong>
+                <span>تحويل فوري بين المحافظ</span>
+              </div>
+              <div class="stat-item">
+                <strong dir="ltr">4 فئات</strong>
+                <span>بطاقات مصممة لكل أسلوب</span>
+              </div>
+              <div class="stat-item">
+                <strong dir="ltr">2.5%</strong>
+                <span>استرجاع نقدي يصل للنخبة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="card-showcase">
+              <img src="./assets/images/card-chameleon.png" alt="بطاقة VELO الحرباء" class="showcase-card card-front" />
+              <img src="./assets/images/card-elite.png" alt="بطاقة VELO النخبة" class="showcase-card card-back" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards Showcase Section -->
+      <section class="section-block bg-white">
+        <div class="container">
+          <div class="section-head">
+            <h2>اختر البطاقة التي تناسب سرعتك</h2>
+            <p>أربع بطاقات بهوية بصرية نقية، متوافقة مع Apple Pay ومدى والمدفوعات العالمية.</p>
+          </div>
+          <div class="cards-catalog-grid" id="landing-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- Smart Features Section -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <h2>ميزات حصرية صُممت لراحتك</h2>
+            <p>تقنيات مالية تجعل إدارة الحسابات والمدفوعات تجربة سلسة وآمنة.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-box">
+              <div class="feature-tag">ميزة حصرية</div>
+              <h3>البطاقة الحرباء (VELO Switch)</h3>
+              <p>بطاقة واحدة تغيّر مصدر السحب تلقائياً حسب نوع المتجر: المقاهي من محفظة الترفيه، والسفر بالعملة المحلية.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-tag">إدارة ذكية</div>
+              <h3>الحسابات الفرعية الفورية</h3>
+              <p>قسّم رصيدك الرئيسي إلى حسابات مخصصة (الادخار، السفر، المصاريف، الاستثمار) وحوّل بينها بضغطة زر.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-tag">أمان متكامل</div>
+              <h3>تحكم لحظي بالبطاقة</h3>
+              <p>تجميد فوري للبطاقة، عرض الرقم السري CVV بأمان، وإصدار بطاقات جديدة خلال ثوانٍ معدودة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: DASHBOARD & SUB-ACCOUNTS ==================== -->
+    <main id="view-dashboard" class="view-section">
+      <div class="container page-container">
+        <div class="page-header-row">
+          <div>
+            <h2>مرحباً، خالد السليمان</h2>
+            <p class="muted-text">نظرة شاملة على الحساب الرئيسي والحسابات المتفرعة</p>
+          </div>
+          <div class="header-btn-group">
+            <button class="btn btn-outline" id="btn-open-new-subaccount">+ إنشاء حساب فرعي</button>
+            <button class="btn btn-primary" id="btn-open-transfer">توزيع / تحويل الأموال</button>
+          </div>
+        </div>
+
+        <!-- Master Balance Card -->
+        <div class="master-balance-banner">
+          <div class="balance-main-info">
+            <span class="balance-label">إجمالي السيولة المالية (الرئيسي + الفرعية)</span>
+            <div class="balance-amount-row">
+              <span id="total-wealth-display" class="big-amount" dir="ltr">4,500,000.00</span>
+              <span class="currency-unit">ر.س</span>
+            </div>
+            <div class="iban-strip">
+              <span>رقم الآيبان الرئيسي:</span>
+              <code dir="ltr">SA48 8000 0941 6080 1974 0001</code>
+              <button class="copy-mini-btn" id="btn-copy-iban">نسخ</button>
+            </div>
+          </div>
+
+          <div class="balance-split-summary">
+            <div class="split-pill">
+              <span>الحساب الجاري الرئيسي</span>
+              <strong id="main-account-balance" dir="ltr">4,500,000.00 ر.س</strong>
+            </div>
+            <div class="split-pill">
+              <span>مجموع الحسابات الفرعية</span>
+              <strong id="sub-accounts-total" dir="ltr">0.00 ر.س</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Accounts Grid -->
+        <div class="subaccounts-section">
+          <div class="sub-header">
+            <h3>الحسابات المتفرعة من الحساب الرئيسي</h3>
+            <span class="muted-text">وزّع رصيدك بمرونة كاملة بين حساباتك</span>
+          </div>
+          <div class="subaccounts-grid" id="subaccounts-grid"></div>
+        </div>
+
+        <!-- Recent Ledger Transactions -->
+        <div class="ledger-card">
+          <div class="sub-header">
+            <h3>سجل العمليات والتوزيعات المالية</h3>
+            <button class="btn btn-ghost btn-sm" id="btn-reset-demo">إعادة ضبط المحاكاة (4.5M)</button>
+          </div>
+          <div class="transactions-list" id="transactions-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: MY CARDS ==================== -->
+    <main id="view-my-cards" class="view-section">
+      <div class="container page-container">
+        <div class="page-header-row">
+          <div>
+            <h2>بطاقاتي المصرفية</h2>
+            <p class="muted-text">إدارة البطاقات النشطة، عرض التفاصيل، وتفعيل التوجيه الذكي</p>
+          </div>
+          <button class="btn btn-primary" data-goto="order-card">+ طلب بطاقة جديدة</button>
+        </div>
+
+        <div class="my-cards-grid" id="my-cards-container"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 4: ORDER NEW CARD ==================== -->
+    <main id="view-order-card" class="view-section">
+      <div class="container page-container">
+        <div class="page-header-row">
+          <div>
+            <h2>إصدار بطاقة VELO جديدة</h2>
+            <p class="muted-text">اختر فئة البطاقة وأكمل الإجراءات لتُضاف فوراً إلى محفظتك</p>
+          </div>
+        </div>
+
+        <div class="order-layout">
+          <div class="order-options-grid" id="order-cards-options"></div>
+
+          <!-- Order Checkout / Issuance Form -->
+          <div class="order-wizard-panel" id="order-wizard-panel">
+            <h3>إجراءات إصدار البطاقة</h3>
+            <div class="selected-preview-box">
+              <img id="wizard-card-img" src="./assets/images/card-advanced.png" alt="معاينة البطاقة" />
+              <div>
+                <span class="badge-pill" id="wizard-card-network">Mastercard</span>
+                <h4 id="wizard-card-title">البطاقة المتقدمة (Advanced)</h4>
+                <p id="wizard-card-fee" class="muted-text">مجانية في وضع المحاكاة</p>
+              </div>
+            </div>
+
+            <form id="card-issuance-form" class="styled-form">
+              <div class="form-group">
+                <label for="holder-name">الاسم المطبوع على البطاقة (بالإنجليزية)</label>
+                <input type="text" id="holder-name" value="KHALID AL-SULAIMAN" required dir="ltr" />
+              </div>
+
+              <div class="form-group">
+                <label for="linked-account">الحساب المرتبط بالبطاقة</label>
+                <select id="linked-account"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="card-pin">تعيين الرقم السري للبطاقة (4 أرقام)</label>
+                <input type="password" id="card-pin" maxlength="4" pattern="\d{4}" placeholder="مثال: 1974" value="1974" required dir="ltr" />
+              </div>
+
+              <div class="form-check">
+                <input type="checkbox" id="agree-terms" checked required />
+                <label for="agree-terms">أوافق على شروط وأحكام إصدار البطاقات الرقمية لبنك VELO</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg">تأكيد الطلب وإصدار البطاقة</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/images/logo-full-dark.png" alt="VELO Bank" class="footer-logo" />
+        </div>
+        <p class="footer-note">منصة محاكاة مصرفية تفاعلية لهوية بنك VELO — جميع الأرصدة والعمليات افتراضية لأغراض العرض والتجربة.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: DISTRIBUTE / TRANSFER MONEY ==================== -->
+  <div id="modal-transfer" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>توزيع وتحويل الأموال بين الحسابات</h3>
+        <button class="modal-close" data-close-modal="modal-transfer">✕</button>
+      </div>
+      <form id="transfer-form" class="styled-form">
+        <div class="form-group">
+          <label for="from-account">من حساب</label>
+          <select id="from-account" required></select>
+        </div>
+        <div class="form-group">
+          <label for="to-account">إلى حساب</label>
+          <select id="to-account" required></select>
+        </div>
+        <div class="form-group">
+          <label for="transfer-amount">المبلغ (ر.س)</label>
+          <input type="number" id="transfer-amount" min="1" step="0.01" placeholder="0.00" required dir="ltr" />
+          <div class="quick-amounts">
+            <button type="button" class="chip-btn" data-amt="10000">10,000</button>
+            <button type="button" class="chip-btn" data-amt="50000">50,000</button>
+            <button type="button" class="chip-btn" data-amt="250000">250,000</button>
+            <button type="button" class="chip-btn" data-amt="1000000">1,000,000</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="transfer-note">ملاحظة التحويل (اختياري)</label>
+          <input type="text" id="transfer-note" placeholder="مثال: مخصص الادخار الشهري" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">تنفيذ التحويل الفوري</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE SUB-ACCOUNT ==================== -->
+  <div id="modal-subaccount" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>فتح حساب فرعي جديد</h3>
+        <button class="modal-close" data-close-modal="modal-subaccount">✕</button>
+      </div>
+      <form id="subaccount-form" class="styled-form">
+        <div class="form-group">
+          <label for="sub-name">اسم الحساب الفرعي</label>
+          <input type="text" id="sub-name" placeholder="مثال: محفظة الاستثمار العقاري" required />
+        </div>
+        <div class="form-group">
+          <label for="sub-goal">الهدف المالي المستهدف (ر.س)</label>
+          <input type="number" id="sub-goal" min="100" value="500000" required dir="ltr" />
+        </div>
+        <div class="form-group">
+          <label for="sub-initial">مبلغ الإيداع الأولي من الحساب الرئيسي (ر.س)</label>
+          <input type="number" id="sub-initial" min="0" value="100000" required dir="ltr" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">إنشاء الحساب وتغذيته</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
